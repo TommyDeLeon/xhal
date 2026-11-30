@@ -36,7 +36,7 @@ A software developer who turns practical problems into understandable tools and 
 - Projects:
   - **CodeLock** — solo, public repo. Windows focus/commitment tool; only the Electron desktop app enforces a lock. Not released; no usage data. Not an unbreakable lock.
   - **Tenant101** — team project in a private repo owned by the owner's mentor. Tommy wrote most of the application code under the mentor's guidance. Credit the mentor unnamed. No source link. Demo data only; never real tenant records.
-  - **Mimir** — solo, private repo. Personal Windows assistant/tutor in development; several parts unverified on real hardware. Not fully offline, not guaranteed correct, not publicly distributed.
+  - **Odreeyohan Resort** — client project, live at odreeyohanresort.com since November 2026. Tommy designed, built and wrote the site; the photos are the resort's own. Inquiry-first: no booking engine, and the owners confirm dates and rates by reply.
 - Light mode only. No theme switch, no dark CSS, no saved theme preference.
 - Preserve routes (`/`, `/work/codelock/`), résumé at `/DeLeon_Tommy_Resume.pdf`, canonical URLs, sitemap, robots, 404.
 - Email published: tommydeleon104@gmail.com. No phone number.
@@ -52,7 +52,7 @@ A software developer who turns practical problems into understandable tools and 
 
 - CodeLock: repository history (solo), README limits, existing captures in `assets/codelock-*`, the long-form case study in `content/projects.ts`.
 - Tenant101: private repository history (Tommy is the majority committer; mentor and a Lovable template also present), README feature table.
-- Mimir: private repository, README and TEAM-HANDOFF status notes.
+- Odreeyohan Resort: the live site (checked 1 December 2026) and the owner's confirmation of credit, build date and stack.
 - There are no testimonials, client logos, usage figures or paid engagements. Do not fabricate any.
 
 ## Product Principles

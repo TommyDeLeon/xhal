@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, findProject, type StoryKey } from "@/content/projects";
+import { site } from "@/content/site";
 import { mediaFor } from "@/lib/media";
 import { WorkMedia, Gallery } from "@/components/work-media";
 import { SiteHeader } from "@/components/site-header";
@@ -23,7 +24,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: project.description,
     alternates: { canonical: url },
     openGraph: {
+      type: "website",
+      locale: site.locale,
+      siteName: site.name,
       url,
+      title: project.title,
+      description: project.description,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: ${site.line}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: project.title,
       description: project.description,
       images: ["/og.png"],

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const slugs = ["codelock", "tenant101", "mimir"] as const;
+const slugs = ["codelock", "tenant101", "odreeyohan-resort"] as const;
 // Projects that will have a film. A film appears only once its files are
 // published; until then its slot says "Film coming soon" and has no play control.
 const plannedFilms = ["codelock", "tenant101"] as const;
@@ -175,8 +175,13 @@ test("reduced motion shows everything at rest and adds no motion hooks", async (
   await page.goto("/");
   await expect(page.locator(".hero__name")).toHaveCSS("opacity", "1");
   await expect(page.locator("html")).not.toHaveClass(/\bmotion\b/);
-  await page.locator("#mimir").scrollIntoViewIfNeeded();
-  await expect(page.locator("#mimir .feature__body > *").first()).toHaveCSS("opacity", "1");
+  await page.locator("#odreeyohan-resort").scrollIntoViewIfNeeded();
+  await expect(page.locator("#odreeyohan-resort .feature__body > *").first()).toHaveCSS("opacity", "1");
+});
+
+test("the Odreeyohan Resort story links to the live site", async ({ page }) => {
+  await page.goto("/work/odreeyohan-resort/");
+  await expect(page.locator('a[href="https://odreeyohanresort.com/"]').first()).toBeVisible();
 });
 
 test("home and stories have no horizontal overflow across supported widths", async ({ page }) => {

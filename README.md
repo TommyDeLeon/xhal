@@ -27,7 +27,7 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 import, and semantic
 | `content/site.ts` | Name, introduction, contact, portrait, and social links |
 | `content/projects.ts` | Project claims, credit, status, films, case studies, and engineering notes |
 
-Keep each project's limits beside its claims. Tenant101 is a team project in development and its film uses demo data. The CodeLock and Mimir status text is similarly intentional.
+Keep each project's limits beside its claims. Tenant101 is a team project in development and its film uses demo data. The CodeLock and Odreeyohan Resort status text is similarly intentional.
 
 ## Run and verify
 
@@ -50,7 +50,7 @@ The site builds today without any film. Film tests skip themselves until film fi
 
 ### Media
 
-**Captures.** Real product screenshots live in `assets/work/` (PNG or JPEG). `npm run images` writes AVIF, WebP and JPEG at two widths to `public/images/work/` and records their sizes in `content/work-images.json`. Landscape captures publish at up to 1440px wide, phone captures at up to 720px. CodeLock's captures come from its public repository (`codelock-marketing/public/images`, made by its `scripts/capture-surfaces.mjs` from the running app). Mimir's is a real screenshot.
+**Captures.** Real product screenshots live in `assets/work/` (PNG or JPEG). `npm run images` writes AVIF, WebP and JPEG at two widths to `public/images/work/` and records their sizes in `content/work-images.json`. Landscape captures publish at up to 1440px wide, phone captures at up to 720px. CodeLock's captures come from its public repository (`codelock-marketing/public/images`, made by its `scripts/capture-surfaces.mjs` from the running app). Odreeyohan Resort's three are captures of the live site (`odreeyohanresort.com`), taken in Chromium at 1440x810, 2x.
 
 **Tenant101 phone screens.** `content/projects.ts` lists three optional captures: `tenant101-home`, `tenant101-overview` and `tenant101-support`. Add them to `assets/work/` as PNGs, then run `npm run images`, and they appear automatically. Until then Tenant101 shows a labelled illustration of its payment flow, never presented as a screenshot.
 
@@ -66,7 +66,7 @@ A partly copied film fails `npm run build`. Check the film's `note`, `summary` a
 ### Motion
 
 - **Opening:** the name rises, then the three projects are dealt onto the page and Tenant101's balance settles. This takes about 2 seconds and never blocks reading or controls.
-- **Reveals:** each project enters in its own way. CodeLock's green cover lifts off, like the lock releasing. Mimir's window slides in beside the notebook. Tenant101's payment goes from reported to approved.
+- **Reveals:** each project enters in its own way. CodeLock's green cover lifts off, like the lock releasing. Odreeyohan Resort uses the default reveal. Tenant101's payment goes from reported to approved.
 - **Feedback:** links sweep, arrows nudge, buttons press, and posters hand over to their player.
 - **Only with a mouse:** the hero cards follow the pointer by a few pixels, and frames lift on hover.
 - **Robustness:** all content is visible in the HTML. Reveals start only after `components/motion.tsx` runs, via the `motion` class on `<html>`. With reduced motion, nothing moves and that class is never added.

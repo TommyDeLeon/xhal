@@ -1,8 +1,9 @@
 /**
  * The three selected projects. Every claim below was checked against the
  * project's own repository on 25 September 2026 (CodeLock b63d53e, Tenant101
- * d121122, Mimir b3aebc5) or against a recorded run; the evidence ledgers live
- * in each film repository (codelock-film, tenant101-film, mimir-film).
+ * d121122) or against a recorded run; the evidence ledgers live in the film
+ * repositories (codelock-film, tenant101-film). Odreeyohan Resort's facts were
+ * checked against the live site on 1 December 2026.
  *
  * A limit sits next to the claim it limits. Keep it that way when editing.
  */
@@ -268,25 +269,39 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "mimir",
-    name: "Mimir",
-    kind: "Desktop assistant and tutor",
+    slug: "odreeyohan-resort",
+    name: "Odreeyohan Resort",
+    kind: "Resort website",
     purpose:
-      "A private Windows assistant that explains what you're working on, right beside it.",
-    credit: "Solo project. I built the desktop app, the backend, the privacy rules and the tests.",
-    status: "In development for my own use. Several parts are not yet tested on real hardware.",
-    creditShort: "Solo project",
-    statusShort: "In development",
-    title: "Mimir: a little help, right beside the work",
+      "A website for a private resort in Oas, Albay. Guests choose a room or the whole resort, then ask about their date by Messenger, phone, text or email.",
+    credit: "Client project. I designed and built the site and wrote its copy. The photos are the resort's own.",
+    status: "Live at odreeyohanresort.com since November 2026. Bookings are still confirmed by the owners, by reply.",
+    creditShort: "Client project",
+    statusShort: "Live",
+    title: "Odreeyohan Resort: a resort website that ends in a conversation",
     description:
-      "A private Windows assistant and tutor that answers from sources it actually read, keeps private material on the laptop, and says so when it can't find support.",
+      "A live website for a private resort in Oas, Albay that turns a guest's plans into a ready-to-send inquiry by Messenger, text or email, instead of a booking engine.",
     shots: [
       {
-        src: "/images/work/mimir-beside-notebook",
-        alt: "Mimir's window open beside a practice notebook, with one line of Python selected.",
+        src: "/images/work/odreeyohan-home",
+        alt: "Odreeyohan Resort homepage: a pool framed by palms behind the headline Your private escape, with an orange Ask about availability button.",
         width: 1440,
         height: 810,
-        caption: "A real screenshot, beside a synthetic practice page.",
+        caption: "The live homepage at odreeyohanresort.com.",
+      },
+      {
+        src: "/images/work/odreeyohan-rooms",
+        alt: "The Rooms page showing Room 1, which sleeps up to 8 guests, with bedroom and bathroom photos and an Ask about Room 1 button.",
+        width: 1440,
+        height: 810,
+        caption: "The rooms page, where each room links straight into an inquiry.",
+      },
+      {
+        src: "/images/work/odreeyohan-inquire",
+        alt: "The inquiry page composer for Room 1, showing a drafted availability message above a Copy and open Messenger button and a Text this message button.",
+        width: 1440,
+        height: 810,
+        caption: "The browser-side inquiry composer, pre-filled from a Room 1 link.",
       },
     ],
     story: [
@@ -294,37 +309,37 @@ export const projects: Project[] = [
         key: "problem",
         heading: "The problem",
         body: [
-          "When I'm stuck, help is usually in another window, and searching for it loses the context I was in.",
+          "Before booking, guests ask the same things: which room fits their group, day use or overnight, and how to find the place. The site had to answer those before the first message, and make that message easy to send.",
         ],
       },
       {
         key: "does",
         heading: "What it does",
         body: [
-          "Mimir opens beside the work and answers briefly, citing sources it actually read. When it can't find support, it says so. As a tutor, it gives hints instead of answers.",
+          "The site shows the four rooms and the whole resort, for day use or overnight, with photos, directions and answers to common questions. Every option links to an inquiry page that drafts the guest's message, ready to send by Messenger, text or email.",
         ],
       },
       {
         key: "decision",
         heading: "One decision",
         body: [
-          "Private material never leaves the laptop. Files, code, screen and audio are answered by a small local model; only general public questions may go to a hosted one. One sign of private content is enough to keep a question local.",
+          "No booking engine. The owners confirm dates and rates themselves, so an online calendar would only go stale and promise what they hadn't agreed to. The inquiry page writes the message in the guest's browser and hands it to Messenger, text or email. The site itself stores and sends nothing.",
         ],
       },
       {
         key: "limits",
         heading: "What works today, and its limits",
         body: [
-          "234 backend tests pass, and hosted answers were checked live on 26 September 2026. Voice and the screen companion aren't reliable yet, answers can still be wrong, and it isn't available to download.",
+          "Eight static pages, with no server and no tracking, checked on real phones, with Lighthouse and an automated test suite, and approved by the owners. Messenger fills in the drafted message only where it can, so the button also copies it for the guest to paste. Rates aren't published: guests get them by reply. With no tracking, I can't say how many inquiries it brings.",
         ],
       },
     ],
     notes: [],
-    links: [],
+    links: [{ label: "Visit odreeyohanresort.com", href: "https://odreeyohanresort.com/" }],
     facts: [
-      { label: "Built", value: "September 2026" },
-      { label: "Platform", value: "Windows desktop (Tauri)" },
-      { label: "Stack", value: "Python, Rust, TypeScript, React" },
+      { label: "Built", value: "November 2026" },
+      { label: "Platform", value: "Static website on Cloudflare Pages" },
+      { label: "Stack", value: "HTML, CSS, JavaScript, a small Node build script" },
     ],
   },
 ];

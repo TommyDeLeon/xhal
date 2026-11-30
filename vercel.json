@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/work/mimir", "destination": "/#work", "permanent": true },
+    { "source": "/work/mimir/", "destination": "/#work", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
