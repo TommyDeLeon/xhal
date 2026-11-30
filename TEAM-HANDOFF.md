@@ -12,7 +12,7 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 
 - **CodeLock film: published.** A real session on the Windows desktop app, recorded against the disposable local server: a real pointer clicks "15m", the real countdown runs out, the kiosk lock takes the screen, a typed attempt gets "Wrong answer, 2/5 passed", the typed fix passes and the lock releases. The lock scenes fill the frame edge to edge; the film settles back into the ivory frame on release. Waits cut and typing sped up, both labelled. Evidence, assets and render steps: `D:/Cowork/codelock-film`.
 - **Tenant101 film: published.** The real payment flow recorded on a phone viewport of the disposable local copy (typed amount and reference, receipt, submit, landlord approval), with a two-phone "handoff" design and a camera that moves into each real field. ₱81,675 holds while pending, then ₱65,175 after approval. Green rings mark real taps. `D:/Cowork/tenant101-film`.
-- **Mimir film: paused by the owner.** Mimir still shows its real screenshot. Details in `D:/Cowork/mimir-film/README.md` (Status).
+- **1 December 2026:** Mimir removed from the site and replaced by Odreeyohan Resort (client project, live). `/work/mimir/` redirects permanently to `/#work` (`vercel.json`).
 - **Site copy changed to match the footage:** CodeLock's film note, summary and credits; Tenant101's note and credits; Mimir's limits sentence. The test counts are verified: CodeLock API 420 and desktop 46 (`npm test` at `b63d53e`); Mimir backend 234 (`pytest` at `b3aebc5`). "26 September 2026" in Mimir's text is correct (today).
 - **Tests made engine-aware:** Playwright's WebKit on Windows cannot observe or intercept `<video>` requests, and cannot emulate Safari's "Tab to links" setting. WebKit now checks the same behaviour through the DOM.
 - **Checks:** `npx tsc --noEmit`, `npm run lint`, `npm run build`, `git diff --check` pass. `npm run test:e2e`: 48/48 pass in chromium-desktop, chromium-mobile, webkit-desktop and webkit-mobile. The CodeLock film played in the served static export (1280x720, readyState 4, time advancing).
@@ -21,7 +21,7 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 ## This revision (owner feedback: messy drop caps, too long, generic, not alive)
 
 - **Typography:** drop caps and heavy 6px rules removed. Smaller name (one line on phones), a Source Serif 4 italic tagline, and hairline dividers.
-- **Composition:** hero plus a "dealt" collection of three real product images. Then one lead project (CodeLock) and a staggered pair (Tenant101, Mimir). About uses a small portrait and splits "For teams hiring" and "For clients". Contact sits in two columns on desktop.
+- **Composition:** hero plus a "dealt" collection of three real product images. Then one lead project (CodeLock) and a staggered pair (Tenant101, Odreeyohan Resort). About uses a small portrait and splits "For teams hiring" and "For clients". Contact sits in two columns on desktop.
 - **Project pages:** purpose, then media, then an "At a glance" panel. The panel shows my part, status, limits, facts and links first. Then problem, what it does and one decision. The engineering notes sit behind a `<details>` toggle. The next-project link replaces the previous/next pair.
 - **Real media:** three CodeLock captures copied from its public repo (`codelock-marketing/public/images`, made from the running app by `scripts/capture-surfaces.mjs`). Mimir's real screenshot moved to `assets/work/`.
 - **Tenant101:** a labelled illustration of the payment flow, using the film's demo amounts. It is captioned "Not a screenshot."
@@ -33,7 +33,7 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 
 - **New brand mark:** a calm lion's head inside a mane of seven flat planes. De Leon means "of the lion". The owner chose it after four rounds of concepts; it replaces the "td" monogram everywhere: header, contact, favicons, app icons, social image and brand exports. Source: `brand/build-mark.py` → `brand/mark.path.txt` → `components/monogram.tsx` → `npm run icons`. Meaning and usage rules are in `brand/README.md`.
 - **Favicon:** the lion on a transparent background, green in light browser themes and white in dark ones (the reverse tile was hard to see at 16px). Home-screen icons keep the reverse lion. Icon URLs use `?v=lion2` so browsers drop the cached "td" favicon. An audit found no "td" mark left in the source or the built site (only in the ignored `.next` cache).
-- **Project pages no longer loop:** CodeLock → Tenant101 → Mimir, then "Back to all work" (`/#work`). A new e2e test covers the order.
+- **Project pages no longer loop:** CodeLock → Tenant101 → Odreeyohan Resort, then "Back to all work" (`/#work`). A new e2e test covers the order.
 - **Checks:** tsc, lint and build pass. Playwright Chromium: 20 pass, 6 film tests skipped (no films yet).
 
 ## Verified in this session
@@ -66,7 +66,7 @@ The one-third target was not reached. The remaining length is mostly the story t
 ## Open issues, in order
 
 1. **Tenant101 phone captures:** add the three PNGs (above). Check that they show demo data only.
-2. **Mimir film:** paused; see `D:/Cowork/mimir-film/README.md`.
+2. **Odreeyohan Resort:** rates and Lighthouse scores are not published on the site, so none are quoted.
 3. **Claims:** rechecked on 26 September 2026 (see above).
 4. **Tenant101 `d121122` isn't on GitHub** (latest there is `00e4bdf`).
 5. **Real Safari and a real phone** are still untested (Playwright WebKit on Windows passed).

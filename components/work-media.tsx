@@ -87,13 +87,10 @@ export function WorkMedia({
   }
 
   if (!lead) return null;
-  // Mimir opens beside the work, so its panel slides in beside the notebook.
-  const split = project.slug === "mimir";
   return (
     <figure className="media">
-      <div className={`media__frame${split ? " media__frame--split" : ""}`} data-project={project.slug}>
+      <div className="media__frame" data-project={project.slug}>
         <Picture className="media__image" shot={lead} sizes={sizes} priority={priority} />
-        {split && <Picture className="media__image media__panel" shot={lead} sizes={sizes} priority={priority} decorative />}
       </div>
       <figcaption className="media-note">{lead.caption}</figcaption>
     </figure>
