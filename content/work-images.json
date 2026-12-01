@@ -1,16 +1,4 @@
 {
-  "/images/work/codelock-dashboard": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/work/codelock-demo-verdict": {
-    "width": 1440,
-    "height": 900
-  },
-  "/images/work/codelock-lock": {
-    "width": 1440,
-    "height": 900
-  },
   "/images/work/odreeyohan-home": {
     "width": 1440,
     "height": 810
@@ -20,6 +8,18 @@
     "height": 810
   },
   "/images/work/odreeyohan-rooms": {
+    "width": 1440,
+    "height": 810
+  },
+  "/images/work/packet-path-drill": {
+    "width": 1440,
+    "height": 810
+  },
+  "/images/work/packet-path-explainer": {
+    "width": 1440,
+    "height": 810
+  },
+  "/images/work/packet-path-home": {
     "width": 1440,
     "height": 810
   }

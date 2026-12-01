@@ -6,12 +6,13 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 
 - **Branch:** `claude/tommydeleon-portfolio-rebuild-nvhjf2-fd7c57`. `main` is untouched at `bdbda36`.
 - **Instructions:** `planning/rebuild-prompt.md`, `planning/brand-and-rebuild-plan.md`, `planning/app-film-briefs.md`, `.impeccable/surfaces/app-page-tsx.md` (design direction, revised), `brand/README.md` (revised), `README.md` (media and motion sections).
-- **Site status:** revision done and verified in Chromium. It **builds and deploys without any film**: CodeLock and Tenant101 each keep a reserved 16:9 "Film coming soon" slot with no play button. A film replaces its slot automatically once its files exist (README → Media).
+- **Site status:** revision done and verified in Chromium. It **builds and deploys without any film**: Tenant101 keeps a reserved 16:9 "Film coming soon" slot with no play button. A film replaces its slot automatically once its files exist (README → Media).
 
 ## Films attached (desktop session, 26 September 2026)
 
-- **CodeLock film: published.** A real session on the Windows desktop app, recorded against the disposable local server: a real pointer clicks "15m", the real countdown runs out, the kiosk lock takes the screen, a typed attempt gets "Wrong answer, 2/5 passed", the typed fix passes and the lock releases. The lock scenes fill the frame edge to edge; the film settles back into the ivory frame on release. Waits cut and typing sped up, both labelled. Evidence, assets and render steps: `D:/Cowork/codelock-film`.
+- **CodeLock film: published, then removed on 1 December 2026 with the project.** A real session on the Windows desktop app, recorded against the disposable local server: a real pointer clicks "15m", the real countdown runs out, the kiosk lock takes the screen, a typed attempt gets "Wrong answer, 2/5 passed", the typed fix passes and the lock releases. The lock scenes fill the frame edge to edge; the film settles back into the ivory frame on release. Waits cut and typing sped up, both labelled. Evidence, assets and render steps: `D:/Cowork/codelock-film`.
 - **Tenant101 film: published.** The real payment flow recorded on a phone viewport of the disposable local copy (typed amount and reference, receipt, submit, landlord approval), with a two-phone "handoff" design and a camera that moves into each real field. ₱81,675 holds while pending, then ₱65,175 after approval. Green rings mark real taps. `D:/Cowork/tenant101-film`.
+- **1 December 2026 (later):** CodeLock removed and replaced by Packet Path (network.tommydeleon.com). New order: Odreeyohan Resort, Packet Path, Tenant101. `/work/codelock/` redirects permanently to `/#work`. The CodeLock film, captures and poster are deleted, and the two-film e2e test was removed (only Tenant101 has a film). Odreeyohan Resort is now credited as the first client project.
 - **1 December 2026:** Mimir removed from the site and replaced by Odreeyohan Resort (client project, live). `/work/mimir/` redirects permanently to `/#work` (`vercel.json`).
 - **Site copy changed to match the footage:** CodeLock's film note, summary and credits; Tenant101's note and credits; Mimir's limits sentence. The test counts are verified: CodeLock API 420 and desktop 46 (`npm test` at `b63d53e`); Mimir backend 234 (`pytest` at `b3aebc5`). "26 September 2026" in Mimir's text is correct (today).
 - **Tests made engine-aware:** Playwright's WebKit on Windows cannot observe or intercept `<video>` requests, and cannot emulate Safari's "Tab to links" setting. WebKit now checks the same behaviour through the DOM.
@@ -21,7 +22,7 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 ## This revision (owner feedback: messy drop caps, too long, generic, not alive)
 
 - **Typography:** drop caps and heavy 6px rules removed. Smaller name (one line on phones), a Source Serif 4 italic tagline, and hairline dividers.
-- **Composition:** hero plus a "dealt" collection of three real product images. Then one lead project (CodeLock) and a staggered pair (Tenant101, Odreeyohan Resort). About uses a small portrait and splits "For teams hiring" and "For clients". Contact sits in two columns on desktop.
+- **Composition:** hero plus a "dealt" collection of three real product images. Then one lead project (Odreeyohan Resort) and a staggered pair (Packet Path, Tenant101). About uses a small portrait and splits "For teams hiring" and "For clients". Contact sits in two columns on desktop.
 - **Project pages:** purpose, then media, then an "At a glance" panel. The panel shows my part, status, limits, facts and links first. Then problem, what it does and one decision. The engineering notes sit behind a `<details>` toggle. The next-project link replaces the previous/next pair.
 - **Real media:** three CodeLock captures copied from its public repo (`codelock-marketing/public/images`, made from the running app by `scripts/capture-surfaces.mjs`). Mimir's real screenshot moved to `assets/work/`.
 - **Tenant101:** a labelled illustration of the payment flow, using the film's demo amounts. It is captioned "Not a screenshot."
@@ -33,7 +34,7 @@ Updated 25 September 2026 (third cloud session: UI/UX revision). Project: **xhal
 
 - **New brand mark:** a calm lion's head inside a mane of seven flat planes. De Leon means "of the lion". The owner chose it after four rounds of concepts; it replaces the "td" monogram everywhere: header, contact, favicons, app icons, social image and brand exports. Source: `brand/build-mark.py` → `brand/mark.path.txt` → `components/monogram.tsx` → `npm run icons`. Meaning and usage rules are in `brand/README.md`.
 - **Favicon:** the lion on a transparent background, green in light browser themes and white in dark ones (the reverse tile was hard to see at 16px). Home-screen icons keep the reverse lion. Icon URLs use `?v=lion2` so browsers drop the cached "td" favicon. An audit found no "td" mark left in the source or the built site (only in the ignored `.next` cache).
-- **Project pages no longer loop:** CodeLock → Tenant101 → Odreeyohan Resort, then "Back to all work" (`/#work`). A new e2e test covers the order.
+- **Project pages no longer loop:** Odreeyohan Resort → Packet Path → Tenant101, then "Back to all work" (`/#work`). A new e2e test covers the order.
 - **Checks:** tsc, lint and build pass. Playwright Chromium: 20 pass, 6 film tests skipped (no films yet).
 
 ## Verified in this session

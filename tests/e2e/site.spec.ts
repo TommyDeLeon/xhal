@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const slugs = ["codelock", "tenant101", "odreeyohan-resort"] as const;
+const slugs = ["odreeyohan-resort", "packet-path", "tenant101"] as const;
 // Projects that will have a film. A film appears only once its files are
 // published; until then its slot says "Film coming soon" and has no play control.
-const plannedFilms = ["codelock", "tenant101"] as const;
+const plannedFilms = ["tenant101"] as const;
 const published = (slug: string) => existsSync(`out/films/${slug}/${slug}-landscape-720.mp4`);
 const filmSlugs = plannedFilms.filter(published);
 const pendingSlugs = plannedFilms.filter((slug) => !published(slug));
@@ -77,7 +77,7 @@ test("projects reveal once as they scroll into view", async ({ page }) => {
 // Playwright's WebKit on Windows cannot observe or intercept <video> media
 // requests, so WebKit checks the same behaviour through the DOM instead.
 test("films make no media request before click and choose the viewport source", async ({ page, isMobile, browserName }) => {
-  needsFilms("codelock");
+  needsFilms("tenant101");
   const filmRequests: string[] = [];
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.startsWith("/films/")) filmRequests.push(request.url());
@@ -88,51 +88,32 @@ test("films make no media request before click and choose the viewport source", 
   await expect(page.locator("video")).toHaveCount(0);
   expect(filmRequests).toEqual([]);
 
-  await page.locator("#codelock .film__play").click();
-  const video = page.locator("#codelock video");
+  await page.locator("#tenant101 .film__play").click();
+  const video = page.locator("#tenant101 video");
   await expect(video).toHaveCount(1);
   await expect(video).toHaveAttribute("controls", "");
-  await expect(video).toHaveAttribute("src", `/films/codelock/codelock-${isMobile ? "portrait" : "landscape"}-720.mp4`);
+  await expect(video).toHaveAttribute("src", `/films/tenant101/tenant101-${isMobile ? "portrait" : "landscape"}-720.mp4`);
   if (browserName === "webkit") {
     // The real file loads after the click (the route above does not apply to WebKit media).
     await expect.poll(() => video.evaluate((v) => (v as HTMLVideoElement).readyState)).toBeGreaterThan(0);
   } else {
-    await expect.poll(() => filmRequests.some((url) => url.includes("/films/codelock/"))).toBe(true);
+    await expect.poll(() => filmRequests.some((url) => url.includes("/films/tenant101/"))).toBe(true);
   }
-});
-
-test("starting another film pauses the first player", async ({ page }) => {
-  needsFilms("codelock", "tenant101");
-  await page.route("**/films/**", () => new Promise<void>(() => {}));
-  await page.goto("/");
-  await page.locator("#codelock .film__play").click();
-  const first = page.locator("#codelock video");
-  await expect(first).toHaveCount(1);
-  // A pending synthetic media response cannot actually play; spy on pause() to
-  // verify the cross-player event reaches the first video element.
-  await first.evaluate((video) => {
-    const player = video as HTMLVideoElement & { pauseCalls: number };
-    player.pauseCalls = 0;
-    player.pause = () => { player.pauseCalls += 1; };
-  });
-  await page.locator("#tenant101 .film__play").click();
-  await expect(page.locator("#tenant101 video")).toHaveCount(1);
-  await expect.poll(() => first.evaluate((video) => (video as HTMLVideoElement & { pauseCalls: number }).pauseCalls)).toBeGreaterThan(0);
 });
 
 test("a failed film restores its poster and explains the failure", async ({ page, browserName }) => {
-  needsFilms("codelock");
+  needsFilms("tenant101");
   await page.route("**/films/**", (route) => route.fulfill({ status: 404, body: "Not found" }));
   await page.goto("/");
-  await page.locator("#codelock .film__play").click();
+  await page.locator("#tenant101 .film__play").click();
   if (browserName === "webkit") {
     // WebKit media ignores the route: break the source in the page instead.
-    await page.locator("#codelock video").evaluate((v) => { (v as HTMLVideoElement).src = "/films/missing-for-test.mp4"; });
+    await page.locator("#tenant101 video").evaluate((v) => { (v as HTMLVideoElement).src = "/films/missing-for-test.mp4"; });
   }
-  await expect(page.locator("#codelock video")).toHaveCount(0);
-  await expect(page.locator("#codelock .film__play")).toHaveCount(1);
-  await expect(page.locator("#codelock .film__poster")).toBeVisible();
-  await expect(page.locator("#codelock .film__error")).toContainText("The film couldn't load.");
+  await expect(page.locator("#tenant101 video")).toHaveCount(0);
+  await expect(page.locator("#tenant101 .film__play")).toHaveCount(1);
+  await expect(page.locator("#tenant101 .film__poster")).toBeVisible();
+  await expect(page.locator("#tenant101 .film__error")).toContainText("The film couldn't load.");
 });
 
 test("the résumé, stories, 404 page and sitemap are exported", async ({ page, request }) => {
@@ -177,6 +158,11 @@ test("reduced motion shows everything at rest and adds no motion hooks", async (
   await expect(page.locator("html")).not.toHaveClass(/\bmotion\b/);
   await page.locator("#odreeyohan-resort").scrollIntoViewIfNeeded();
   await expect(page.locator("#odreeyohan-resort .feature__body > *").first()).toHaveCSS("opacity", "1");
+});
+
+test("the Packet Path story links to the live app", async ({ page }) => {
+  await page.goto("/work/packet-path/");
+  await expect(page.locator('a[href="https://network.tommydeleon.com/"]').first()).toBeVisible();
 });
 
 test("the Odreeyohan Resort story links to the live site", async ({ page }) => {

@@ -372,12 +372,12 @@ img {
 }
 
 /* Labels sit where no neighbouring card can cover them. */
-.hero-card--codelock .hero-card__tag,.hero-card--odreeyohan-resort .hero-card__tag {
+.hero-card--odreeyohan-resort .hero-card__tag,.hero-card--packet-path .hero-card__tag {
   top: .6rem;
   bottom: auto;
 }
 
-.hero-card--codelock {
+.hero-card--odreeyohan-resort {
   --r: -2.5deg;
   --d: 8;
   left: 1%;
@@ -386,7 +386,7 @@ img {
   z-index: 1;
 }
 
-.hero-card--odreeyohan-resort {
+.hero-card--packet-path {
   --r: 2deg;
   --d: 16;
   right: 0;
@@ -1421,7 +1421,7 @@ img {
   }
 
   /* One light sweep across the lead capture as it lands. */
-  .hero-card--codelock .hero-card__inner::after {
+  .hero-card--odreeyohan-resort .hero-card__inner::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -1587,23 +1587,7 @@ img {
     transform: scale(1.12);
   }
 
-  /* ...CodeLock's lock lifts off its screen, like the lock releasing... */
-  .motion .feature[data-reveal] .media__frame[data-project=codelock]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: var(--green-deep);
-    transform-origin: top;
-    transform: scaleY(0);
-    transition: transform .9s var(--ease-out) .15s;
-  }
-
-  .motion .feature[data-reveal]:not(.is-in) .media__frame[data-project=codelock]::before {
-    transform: scaleY(1);
-  }
-
-  /* ...and Tenant101's payment goes from reported to approved. */
+  /* Tenant101's payment goes from reported to approved. */
   .motion [data-reveal]:not(.is-in) .flow__old {
     transform: none;
     opacity: 1;
