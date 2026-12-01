@@ -34,11 +34,11 @@ A software developer who turns practical problems into understandable tools and 
 - Owner status (confirmed 25 Sep 2026): software developer and Electronics Engineering student; networks and security remain a learning interest. Open to junior software/web roles and freelance web work.
 - Freelance work he can take on (confirmed): web apps and dashboards, internal tools, websites, desktop utilities.
 - Projects:
-  - **CodeLock** — solo, public repo. Windows focus/commitment tool; only the Electron desktop app enforces a lock. Not released; no usage data. Not an unbreakable lock.
+  - **Packet Path** — solo, AI-assisted (Tommy designed the course, directed the build and checked the content). Live at network.tommydeleon.com since November 2026. A browser-only CCNA study app; progress stays on the device. It can't run Packet Tracer and predicts neither an exam pass nor a job offer.
   - **Tenant101** — team project in a private repo owned by the owner's mentor. Tommy wrote most of the application code under the mentor's guidance. Credit the mentor unnamed. No source link. Demo data only; never real tenant records.
-  - **Odreeyohan Resort** — client project, live at odreeyohanresort.com since November 2026. Tommy designed, built and wrote the site; the photos are the resort's own. Inquiry-first: no booking engine, and the owners confirm dates and rates by reply.
+  - **Odreeyohan Resort** — his first client project, live at odreeyohanresort.com since November 2026. Tommy designed, built and wrote the site; the photos are the resort's own. Inquiry-first: no booking engine, and the owners confirm dates and rates by reply.
 - Light mode only. No theme switch, no dark CSS, no saved theme preference.
-- Preserve routes (`/`, `/work/codelock/`), résumé at `/DeLeon_Tommy_Resume.pdf`, canonical URLs, sitemap, robots, 404.
+- Preserve routes (`/`, `/work/odreeyohan-resort/`; `/work/codelock/` and `/work/mimir/` redirect to `/#work`), résumé at `/DeLeon_Tommy_Resume.pdf`, canonical URLs, sitemap, robots, 404.
 - Email published: tommydeleon104@gmail.com. No phone number.
 
 ## Brand Commitments
@@ -50,7 +50,7 @@ A software developer who turns practical problems into understandable tools and 
 
 ## Evidence on Hand
 
-- CodeLock: repository history (solo), README limits, existing captures in `assets/codelock-*`, the long-form case study in `content/projects.ts`.
+- Packet Path: the live site and its own evidence page (checked 1 December 2026), and the owner's confirmation of credit and build date.
 - Tenant101: private repository history (Tommy is the majority committer; mentor and a Lovable template also present), README feature table.
 - Odreeyohan Resort: the live site (checked 1 December 2026) and the owner's confirmation of credit, build date and stack.
 - There are no testimonials, client logos, usage figures or paid engagements. Do not fabricate any.

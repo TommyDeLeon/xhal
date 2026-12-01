@@ -92,7 +92,7 @@ export function WorkMedia({
       <div className="media__frame" data-project={project.slug}>
         <Picture className="media__image" shot={lead} sizes={sizes} priority={priority} />
       </div>
-      <figcaption className="media-note">{lead.caption}</figcaption>
+      {!brief && <figcaption className="media-note">{lead.caption}</figcaption>}
     </figure>
   );
 }

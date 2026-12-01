@@ -1,9 +1,10 @@
 /**
- * The three selected projects. Every claim below was checked against the
- * project's own repository on 25 September 2026 (CodeLock b63d53e, Tenant101
- * d121122) or against a recorded run; the evidence ledgers live in the film
- * repositories (codelock-film, tenant101-film). Odreeyohan Resort's facts were
- * checked against the live site on 1 December 2026.
+ * The three selected projects. Tenant101's claims were checked against its
+ * repository on 25 September 2026 (d121122) or against a recorded run; the
+ * evidence ledger lives in its film repository (tenant101-film). Odreeyohan
+ * Resort's facts were checked against the live site on 1 December 2026, and
+ * Packet Path's against its live site and its own validation ledger on the
+ * same day.
  *
  * A limit sits next to the claim it limits. Keep it that way when editing.
  */
@@ -47,7 +48,7 @@ export type Project = {
   name: string;
   /** One sentence. What it is for, in plain words. */
   purpose: string;
-  /** Short label above the name, e.g. "Windows focus tool". */
+  /** Short label above the name, e.g. "Resort website". */
   kind: string;
   /** Who did the work. Team work is never presented as solo. */
   credit: string;
@@ -76,50 +77,39 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "codelock",
-    name: "CodeLock",
-    kind: "Windows focus tool",
+    slug: "odreeyohan-resort",
+    name: "Odreeyohan Resort",
+    kind: "Resort website",
     purpose:
-      "A Windows focus timer you earn your way out of: when time is up, solve a coding problem to unlock your screen.",
-    credit: "Solo project. I built all of it: the server, the code sandbox, the lock screen and the Windows app.",
-    status: "A personal tool, not released. Only the Windows desktop app enforces the lock.",
-    creditShort: "Solo project",
-    statusShort: "Not released",
-    title: "CodeLock: a focus timer you earn your way out of",
+      "A website for a private resort in Oas, Albay. Guests choose a room or the whole resort, then ask about their date by Messenger, phone, text or email.",
+    credit: "My first client project. I designed and built the site and wrote its copy. The photos are the resort's own.",
+    status: "Live at odreeyohanresort.com since November 2026. Bookings are still confirmed by the owners, by reply.",
+    creditShort: "First client project",
+    statusShort: "Live",
+    title: "Odreeyohan Resort: a resort website that ends in a conversation",
     description:
-      "A Windows focus tool that unlocks only when you solve a coding problem correctly and fast enough, with a plain record of what it does and does not stop.",
-    film: {
-      landscape: "/films/codelock/codelock-landscape-720.mp4",
-      portrait: "/films/codelock/codelock-portrait-720.mp4",
-      poster: "/images/posters/codelock",
-      descriptions: "/films/codelock/codelock-descriptions.vtt",
-      seconds: 34,
-      note: "The real desktop app, on a local test server. The wait is cut, typing is sped up, and the voice is synthetic.",
-      summary:
-        "A 15-minute focus block starts from the dashboard. When the timer reaches zero, the desktop app takes over the whole screen with a programming problem, Two Sum. The first attempt is typed and submitted; it fails three of five tests, so the lock stays. The fix passes every test within the 162 ms speed budget, and the screen is released.",
-      credits: "Music: “Envision” by Kevin MacLeod (incompetech.com), CC BY 4.0. Click: Kenney, CC0.",
-    },
+      "A live website for a private resort in Oas, Albay that turns a guest's plans into a ready-to-send inquiry by Messenger, text or email, instead of a booking engine.",
     shots: [
       {
-        src: "/images/work/codelock-lock",
-        alt: "CodeLock's desktop lock screen: a programming problem on the left and a code editor on the right.",
+        src: "/images/work/odreeyohan-home",
+        alt: "Odreeyohan Resort homepage: a pool framed by palms behind the headline Your private escape, with an orange Ask about availability button.",
         width: 1440,
-        height: 900,
-        caption: "The desktop lock screen, captured from the running app.",
+        height: 810,
+        caption: "The live homepage at odreeyohanresort.com.",
       },
       {
-        src: "/images/work/codelock-demo-verdict",
-        alt: "The CodeLock browser demo showing a correct answer marked too slow: 259 ms against a 48 ms budget.",
+        src: "/images/work/odreeyohan-rooms",
+        alt: "The Rooms page showing Room 1, which sleeps up to 8 guests, with bedroom and bathroom photos and an Ask about Room 1 button.",
         width: 1440,
-        height: 900,
-        caption: "The browser demo: a correct but slow answer keeps the lock on.",
+        height: 810,
+        caption: "The rooms page, where each room links straight into an inquiry.",
       },
       {
-        src: "/images/work/codelock-dashboard",
-        alt: "The CodeLock dashboard with focus block lengths, a run log of past sessions and personal bests.",
+        src: "/images/work/odreeyohan-inquire",
+        alt: "The inquiry page composer for Room 1, showing a drafted availability message above a Copy and open Messenger button and a Text this message button.",
         width: 1440,
-        height: 900,
-        caption: "The dashboard, where a focus block starts.",
+        height: 810,
+        caption: "The browser-side inquiry composer, pre-filled from a Room 1 link.",
       },
     ],
     story: [
@@ -127,54 +117,111 @@ export const projects: Project[] = [
         key: "problem",
         heading: "The problem",
         body: [
-          "Every focus app I tried had a dismiss button, and the person it was meant to stop could always reach it.",
+          "Before booking, guests ask the same things: which room fits their group, day use or overnight, and how to find the place. The site had to answer those before the first message, and make that message easy to send.",
         ],
       },
       {
         key: "does",
         heading: "What it does",
         body: [
-          "When the timer ends, the desktop app takes the screen and serves a coding problem. Every test must pass, within a time budget for its language. A correct but slow answer keeps you locked.",
+          "The site shows the four rooms and the whole resort, for day use or overnight, with photos, directions and answers to common questions. Every option links to an inquiry page that drafts the guest's message, ready to send by Messenger, text or email.",
         ],
       },
       {
         key: "decision",
         heading: "One decision",
         body: [
-          "At first the app decided its own unlock, so anything that could talk to it could fake a pass. Now only the server can unlock, with a signed note for that one session, checked where the lock screen can't reach. Against a live lock, a forged note and an empty one were both rejected.",
+          "No booking engine. The owners confirm dates and rates themselves, so an online calendar would only go stale and promise what they hadn't agreed to. The inquiry page writes the message in the guest's browser and hands it to Messenger, text or email. The site itself stores and sends nothing.",
         ],
       },
       {
         key: "limits",
         heading: "What works today, and its limits",
         body: [
-          "It runs on one Windows machine, with 420 API tests and 46 for the desktop shell. It is a commitment device, not security: ending the process, Ctrl+Alt+Del or a power-off still get you out. The browser demo shows the challenge but can't lock anything.",
+          "Eight static pages, with no server and no tracking, checked on real phones, with Lighthouse and an automated test suite, and approved by the owners. Messenger fills in the drafted message only where it can, so the button also copies it for the guest to paste. Rates aren't published: guests get them by reply. With no tracking, I can't say how many inquiries it brings.",
         ],
       },
     ],
-    notes: [
-      {
-        heading: "Making “fast enough” fair",
-        body: [
-          "Languages start up at different speeds, so each problem carries a budget per language rather than one number. The limit is the known good time plus 35 percent, with a fixed 40 milliseconds on top, and you get the better of two runs. The fixed margin keeps a very quick problem measuring your code rather than timing noise.",
-          "Correctness and speed are checked separately, so a wrong answer is never told it was merely slow.",
-        ],
-      },
-      {
-        heading: "The double-click bug",
-        body: [
-          "Ending a session used to read the state, check it, then write. Two requests arriving together both passed the check: a double-click could spend two skips, or push a paused deadline forward twice. Each ending path is now a single database write that names the state it expects, so the database decides who wins.",
-        ],
-      },
-    ],
-    links: [
-      { label: "Try the browser demo", href: "https://codelock.tommydeleon.com" },
-      { label: "Read the source on GitHub", href: "https://github.com/TommyDeLeon/codelock" },
-    ],
+    notes: [],
+    links: [{ label: "Visit odreeyohanresort.com", href: "https://odreeyohanresort.com/" }],
     facts: [
-      { label: "Built", value: "August–September 2026" },
-      { label: "Platform", value: "Windows desktop (Electron), with a browser demo" },
-      { label: "Stack", value: "TypeScript, Node, Express, Postgres, Docker, Next.js" },
+      { label: "Built", value: "November 2026" },
+      { label: "Platform", value: "Static website on Cloudflare Pages" },
+      { label: "Stack", value: "HTML, CSS, JavaScript, a small Node build script" },
+    ],
+  },
+  {
+    slug: "packet-path",
+    name: "Packet Path",
+    kind: "CCNA study web app",
+    purpose:
+      "A 15-week CCNA course that runs in the browser, with interactive explainers, a subnetting drill and lab plans to practise with.",
+    credit: "Solo project, built with AI help. I designed the course, directed the build and checked the content.",
+    status: "Live at network.tommydeleon.com since November 2026. Progress is saved only in your own browser.",
+    creditShort: "Solo project, AI-assisted",
+    statusShort: "Live",
+    title: "Packet Path: a CCNA course you practise, not just read",
+    description:
+      "A browser-based CCNA 200-301 course with interactive explainers, a subnetting drill that names your mistake and spaced review, with a plain record of what has and hasn't been checked.",
+    shots: [
+      {
+        src: "/images/work/packet-path-home",
+        alt: "Packet Path home screen: a left course rail beside a photo of a router behind the headline Learn networking by doing it, with a Continue learning button.",
+        width: 1440,
+        height: 810,
+        caption: "The live home screen at network.tommydeleon.com.",
+      },
+      {
+        src: "/images/work/packet-path-explainer",
+        alt: "Week 2 interactive IPv4 bit visualizer for 192.168.10.77/26, showing 26 blue network bits, 6 green host bits, the subnet mask, network, broadcast and usable host range, and an octet number line split into blocks of 64.",
+        width: 1440,
+        height: 810,
+        caption: "The Week 2 IPv4 bit explainer, updating network and host bits live.",
+      },
+      {
+        src: "/images/work/packet-path-drill",
+        alt: "Packet Path subnetting drill after checking an answer, showing six filled input fields above a red feedback box that names two mistakes: giving the network address as the first usable host, and forgetting to subtract two from the usable hosts.",
+        width: 1440,
+        height: 810,
+        caption: "The subnetting drill, naming specific mistakes instead of only marking answers wrong.",
+      },
+    ],
+    story: [
+      {
+        key: "problem",
+        heading: "The problem",
+        body: [
+          "Most CCNA study is reading and recognising the right answer. Subnetting and troubleshooting only stick with practice, and a wrong answer rarely says what went wrong.",
+        ],
+      },
+      {
+        key: "does",
+        heading: "What it does",
+        body: [
+          "Thirteen weeks of lessons and a two-week capstone. Each lesson week has an interactive explainer, such as building a packet layer by layer or checking a packet against an access list line by line. A subnetting drill makes new problems and names the specific mistake. Reviews come back after 1, 7, 21 and 45 days, and Packet Tracer lab plans cover the hands-on work.",
+        ],
+      },
+      {
+        key: "decision",
+        heading: "One decision",
+        body: [
+          "It keeps what you did unassisted separate from what you report yourself, so it never claims more readiness than it has seen. Everything runs in the browser, with no account and no server. Progress stays on the device, with a JSON file to back it up.",
+        ],
+      },
+      {
+        key: "limits",
+        heading: "What works today, and its limits",
+        body: [
+          "Its own ledger records 3,000 network and broadcast problems and 2,000 host-count problems from the drill checked with no mismatches, and 130 quiz questions audited. It can't run Packet Tracer, and no lab has been run in Packet Tracer to verify it; some lab features are marked unverified. It predicts neither an exam pass nor a job offer.",
+        ],
+      },
+    ],
+    notes: [],
+    links: [{ label: "Try Packet Path", href: "https://network.tommydeleon.com/" }],
+    facts: [
+      { label: "Built", value: "November 2026" },
+      { label: "Platform", value: "Web app that runs entirely in the browser" },
+      { label: "Stack", value: "HTML, CSS, JavaScript, a Node build script, Vercel" },
     ],
   },
   {
@@ -266,80 +313,6 @@ export const projects: Project[] = [
       { label: "Built", value: "February–September 2026" },
       { label: "Platform", value: "Web app, designed for phones first" },
       { label: "Stack", value: "TypeScript, Next.js, React, Postgres, Prisma" },
-    ],
-  },
-  {
-    slug: "odreeyohan-resort",
-    name: "Odreeyohan Resort",
-    kind: "Resort website",
-    purpose:
-      "A website for a private resort in Oas, Albay. Guests choose a room or the whole resort, then ask about their date by Messenger, phone, text or email.",
-    credit: "Client project. I designed and built the site and wrote its copy. The photos are the resort's own.",
-    status: "Live at odreeyohanresort.com since November 2026. Bookings are still confirmed by the owners, by reply.",
-    creditShort: "Client project",
-    statusShort: "Live",
-    title: "Odreeyohan Resort: a resort website that ends in a conversation",
-    description:
-      "A live website for a private resort in Oas, Albay that turns a guest's plans into a ready-to-send inquiry by Messenger, text or email, instead of a booking engine.",
-    shots: [
-      {
-        src: "/images/work/odreeyohan-home",
-        alt: "Odreeyohan Resort homepage: a pool framed by palms behind the headline Your private escape, with an orange Ask about availability button.",
-        width: 1440,
-        height: 810,
-        caption: "The live homepage at odreeyohanresort.com.",
-      },
-      {
-        src: "/images/work/odreeyohan-rooms",
-        alt: "The Rooms page showing Room 1, which sleeps up to 8 guests, with bedroom and bathroom photos and an Ask about Room 1 button.",
-        width: 1440,
-        height: 810,
-        caption: "The rooms page, where each room links straight into an inquiry.",
-      },
-      {
-        src: "/images/work/odreeyohan-inquire",
-        alt: "The inquiry page composer for Room 1, showing a drafted availability message above a Copy and open Messenger button and a Text this message button.",
-        width: 1440,
-        height: 810,
-        caption: "The browser-side inquiry composer, pre-filled from a Room 1 link.",
-      },
-    ],
-    story: [
-      {
-        key: "problem",
-        heading: "The problem",
-        body: [
-          "Before booking, guests ask the same things: which room fits their group, day use or overnight, and how to find the place. The site had to answer those before the first message, and make that message easy to send.",
-        ],
-      },
-      {
-        key: "does",
-        heading: "What it does",
-        body: [
-          "The site shows the four rooms and the whole resort, for day use or overnight, with photos, directions and answers to common questions. Every option links to an inquiry page that drafts the guest's message, ready to send by Messenger, text or email.",
-        ],
-      },
-      {
-        key: "decision",
-        heading: "One decision",
-        body: [
-          "No booking engine. The owners confirm dates and rates themselves, so an online calendar would only go stale and promise what they hadn't agreed to. The inquiry page writes the message in the guest's browser and hands it to Messenger, text or email. The site itself stores and sends nothing.",
-        ],
-      },
-      {
-        key: "limits",
-        heading: "What works today, and its limits",
-        body: [
-          "Eight static pages, with no server and no tracking, checked on real phones, with Lighthouse and an automated test suite, and approved by the owners. Messenger fills in the drafted message only where it can, so the button also copies it for the guest to paste. Rates aren't published: guests get them by reply. With no tracking, I can't say how many inquiries it brings.",
-        ],
-      },
-    ],
-    notes: [],
-    links: [{ label: "Visit odreeyohanresort.com", href: "https://odreeyohanresort.com/" }],
-    facts: [
-      { label: "Built", value: "November 2026" },
-      { label: "Platform", value: "Static website on Cloudflare Pages" },
-      { label: "Stack", value: "HTML, CSS, JavaScript, a small Node build script" },
     ],
   },
 ];

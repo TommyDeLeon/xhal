@@ -27,7 +27,7 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 import, and semantic
 | `content/site.ts` | Name, introduction, contact, portrait, and social links |
 | `content/projects.ts` | Project claims, credit, status, films, case studies, and engineering notes |
 
-Keep each project's limits beside its claims. Tenant101 is a team project in development and its film uses demo data. The CodeLock and Odreeyohan Resort status text is similarly intentional.
+Keep each project's limits beside its claims. Tenant101 is a team project in development and its film uses demo data. The Packet Path and Odreeyohan Resort status text is similarly intentional.
 
 ## Run and verify
 
@@ -50,11 +50,11 @@ The site builds today without any film. Film tests skip themselves until film fi
 
 ### Media
 
-**Captures.** Real product screenshots live in `assets/work/` (PNG or JPEG). `npm run images` writes AVIF, WebP and JPEG at two widths to `public/images/work/` and records their sizes in `content/work-images.json`. Landscape captures publish at up to 1440px wide, phone captures at up to 720px. CodeLock's captures come from its public repository (`codelock-marketing/public/images`, made by its `scripts/capture-surfaces.mjs` from the running app). Odreeyohan Resort's three are captures of the live site (`odreeyohanresort.com`), taken in Chromium at 1440x810, 2x.
+**Captures.** Real product screenshots live in `assets/work/` (PNG or JPEG). `npm run images` writes AVIF, WebP and JPEG at two widths to `public/images/work/` and records their sizes in `content/work-images.json`. Landscape captures publish at up to 1440px wide, phone captures at up to 720px. Odreeyohan Resort's three are captures of the live site (`odreeyohanresort.com`), and Packet Path's three are captures of `network.tommydeleon.com` (home, the Week 2 explainer after typing an address and prefix, and the subnetting drill after a checked answer). All were taken in Chromium at 1440x810, 2x.
 
 **Tenant101 phone screens.** `content/projects.ts` lists three optional captures: `tenant101-home`, `tenant101-overview` and `tenant101-support`. Add them to `assets/work/` as PNGs, then run `npm run images`, and they appear automatically. Until then Tenant101 shows a labelled illustration of its payment flow, never presented as a screenshot.
 
-**Films.** CodeLock and Tenant101 each have a reserved 16:9 "Film coming soon" slot with no play button. A film replaces its slot automatically once all of these exist:
+**Films.** Tenant101 has a reserved 16:9 "Film coming soon" slot with no play button. A film replaces its slot automatically once all of these exist:
 
 - `public/films/<slug>/<slug>-landscape-720.mp4`
 - `public/films/<slug>/<slug>-portrait-720.mp4`
@@ -66,7 +66,7 @@ A partly copied film fails `npm run build`. Check the film's `note`, `summary` a
 ### Motion
 
 - **Opening:** the name rises, then the three projects are dealt onto the page and Tenant101's balance settles. This takes about 2 seconds and never blocks reading or controls.
-- **Reveals:** each project enters in its own way. CodeLock's green cover lifts off, like the lock releasing. Odreeyohan Resort uses the default reveal. Tenant101's payment goes from reported to approved.
+- **Reveals:** each project enters in its own way. Odreeyohan Resort and Packet Path use the default reveal. Tenant101's payment goes from reported to approved.
 - **Feedback:** links sweep, arrows nudge, buttons press, and posters hand over to their player.
 - **Only with a mouse:** the hero cards follow the pointer by a few pixels, and frames lift on hover.
 - **Robustness:** all content is visible in the HTML. Reveals start only after `components/motion.tsx` runs, via the `motion` class on `<html>`. With reduced motion, nothing moves and that class is never added.
@@ -88,7 +88,7 @@ React, Next.js, and Tailwind CSS use MIT licenses. Geist (Vercel) and Source Ser
 1. Load `/`, each `/work/<slug>/`, an unknown route, `/robots.txt`, and `/sitemap.xml`; refresh and use browser back/forward.
 2. Check 320, 375, 768, and 1440px widths, 200% text zoom, and 400% reflow. The header and all text should fit without horizontal scrolling.
 3. Confirm a dark OS setting and an old saved `localStorage` `theme=dark` still render the light site.
-4. Confirm no film bytes are requested before a play click. Play each film, use native controls and fullscreen, and check that starting a second film pauses the first.
+4. Confirm no film bytes are requested before a play click. Play the film and use native controls and fullscreen.
 5. Simulate a film load failure: its poster and play button return, and the fallback message appears.
 6. Reach every control by keyboard with visible focus, including the skip link. Check reduced motion mode and no-JavaScript text visibility.
 

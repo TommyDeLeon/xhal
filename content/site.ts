@@ -17,7 +17,7 @@ export const site = {
     "I build practical software for everyday problems, and show what I've actually tested.",
 
   description:
-    "Tommy De Leon is a software developer building practical tools for everyday problems: a focus lock, a rent-records app and a live resort website, each with what has and hasn't been checked.",
+    "Tommy De Leon is a software developer building practical tools for everyday problems: a live resort website, a CCNA study app and a rent-records app, each with what has and hasn't been checked.",
 
   /** Public résumé. Carries no phone number, by the owner's choice. */
   resumeUrl: "/DeLeon_Tommy_Resume.pdf",
